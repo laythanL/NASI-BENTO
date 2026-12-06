@@ -37,20 +37,20 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.style.overflow = open ? 'hidden' : '';
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+      className={`sticky top-0 z-50 border-b bg-cream transition-[border-color,box-shadow] duration-300 ${
         scrolled
-          ? 'border-ink/12 bg-cream/90 shadow-[0_10px_30px_-26px_rgba(27,24,19,0.6)] backdrop-blur-md'
+          ? 'border-ink/12 shadow-[0_10px_30px_-26px_rgba(27,24,19,0.6)] lg:bg-cream/90 lg:backdrop-blur-md'
           : 'border-transparent'
       }`}
     >
@@ -111,7 +111,7 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`fixed top-[74px] right-0 z-60 h-[calc(100dvh-74px)] w-full sm:w-[340px] overflow-y-auto border-l border-ink/12 bg-paper p-7 shadow-[-30px_0_60px_-40px_rgba(27,24,19,0.6)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+        className={`fixed top-[74px] right-0 bottom-0 z-60 w-full sm:w-[340px] overflow-y-auto overscroll-contain border-l border-ink/12 bg-paper p-7 shadow-[-30px_0_60px_-40px_rgba(27,24,19,0.6)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
           open ? 'translate-x-0' : 'translate-x-[105%]'
         }`}
       >
