@@ -47,8 +47,8 @@ const FEATURES = [
 export default function Features() {
   return (
     <section id="keunggulan" className="section-y border-y border-ink/12 bg-paper">
-      <div className="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div>
+      <div className="shell">
+        <div className="max-w-[44rem]">
           <h2>Empat alasan pelanggan kembali lagi</h2>
           <p className="mt-5 max-w-[40ch] text-[1.02rem] leading-[1.7] text-muted">
             Kami percaya makanan enak tidak harus mahal atau ribet. Inilah
@@ -56,13 +56,13 @@ export default function Features() {
           </p>
         </div>
 
-        <dl className="divide-y divide-ink/12 border-y border-ink/12">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="flex items-start gap-6 py-7">
-              <span className="mt-0.5 shrink-0 text-crimson">
+        <dl className="mt-14 grid gap-px border border-ink/12 bg-ink/12 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((f, i) => (
+            <div key={f.title} className="flex flex-col bg-paper px-7 pt-8 pb-9">
+              <span className="flex items-center justify-between text-crimson">
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-6 w-6"
+                  className="h-7 w-7"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.5"
@@ -72,13 +72,10 @@ export default function Features() {
                 >
                   {ICONS[f.title]}
                 </svg>
+                <span className="font-serif text-[0.9rem] text-ink/35">0{i + 1}</span>
               </span>
-              <div className="grid gap-2 sm:grid-cols-[9rem_1fr] sm:gap-6">
-                <dt className="font-serif text-[1.25rem]">{f.title}</dt>
-                <dd className="max-w-[54ch] text-[0.95rem] leading-[1.7] text-muted">
-                  {f.desc}
-                </dd>
-              </div>
+              <dt className="mt-8 font-serif text-[1.3rem]">{f.title}</dt>
+              <dd className="mt-2.5 text-[0.93rem] leading-[1.65] text-muted">{f.desc}</dd>
             </div>
           ))}
         </dl>

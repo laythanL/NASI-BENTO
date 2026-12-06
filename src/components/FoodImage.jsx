@@ -8,6 +8,7 @@ export default function FoodImage({
   width = 1200,
   height = 900,
   priority = false,
+  fit = 'cover',
   imgClassName = '',
 }) {
   const [failed, setFailed] = useState(false)
@@ -21,9 +22,6 @@ export default function FoodImage({
       >
         <span className="font-serif text-[0.95rem] italic text-muted">
           {alt}
-        </span>
-        <span className="text-[0.68rem] font-semibold tracking-[0.18em] text-ink/35 uppercase">
-          Foto belum tersedia
         </span>
       </div>
     )
@@ -39,7 +37,7 @@ export default function FoodImage({
       fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
       onError={() => setFailed(true)}
-      className={`h-full w-full object-cover ${imgClassName}`}
+      className={`h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} ${imgClassName}`}
     />
   )
 }

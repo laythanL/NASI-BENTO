@@ -2,8 +2,8 @@
 
 export const steps = [
   {
-    title: 'Pilih Menu',
-    desc: 'Tentukan bento favoritmu dari daftar menu atau paket yang tersedia.',
+    title: 'Pilih Bento',
+    desc: 'Bento Ayam Katsu, Rp 12.000 per kotak.',
   },
   {
     title: 'Hubungi Kami',
@@ -21,24 +21,10 @@ export const steps = [
 
 export const testimonials = [
   {
-    name: 'ALIP',
-    role: 'Mahasiswa',
-    quote:
-      'Bento ayam teriyakinya juara! Porsinya pas untuk makan siang dan packagingnya rapi banget. Sudah langganan tiap minggu.',
-    rating: 5,
-  },
-  {
-    name: 'ATTAR',
+    name: 'ATTAR SYAHPUTRA',
     role: 'Mahasiswa',
     quote:
       'Harganya masuk kantong mahasiswa tapi rasanya kayak restoran Jepang. Deliverynya juga cepat, masih hangat pas sampai.',
-    rating: 5,
-  },
-  {
-    name: 'Keluarga Handoko',
-    role: 'Mahasiswa',
-    quote:
-      'Menu kids-nya disukai anak-anak. Bersih, halal, dan porsi anaknya pas. Jadi pilihan keluarga kami kalau kumpul akhir pekan.',
     rating: 5,
   },
 ];

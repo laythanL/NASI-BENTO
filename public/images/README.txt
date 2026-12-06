@@ -1,7 +1,4 @@
-Taruh foto produk asli di folder ini, lalu namai file seperti di bawah.
-Selama file belum ada, situs menampilkan blok fallback netral (bukan emoji).
+Foto produk asli Hero sudah terpasang: `hero-bento.png` (PNG latar transparan, potret).
 
-Hero:
-  hero-bento.jpg            (disarankan potret, rasio 4:5)
-
-Format: .jpg. Ukuran disarankan sisi terpanjang >= 1200px.
+Menggantinya: timpa file `hero-bento.png` dengan foto baru dengan nama sama.
+Ukuran disarankan sisi terpanjang >= 1200px.

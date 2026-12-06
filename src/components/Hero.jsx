@@ -1,4 +1,4 @@
-import { pillars, site, waDefault } from '../data/site'
+import { site, waDefault } from '../data/site'
 import FoodImage from './FoodImage'
 
 export default function Hero() {
@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="shell grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div>
           <p className="font-serif text-[0.95rem] italic text-muted">
-            Bento Jepang, dibuat harian di Jakarta Selatan
+            Bento Jepang, dibuat harian di Depok
           </p>
 
           <h1 className="mt-5 text-[clamp(2.2rem,4.8vw,3.4rem)] tracking-[-0.015em]">
@@ -18,14 +18,6 @@ export default function Hero() {
             {site.tagline}. Kami menyajikan bento dengan bahan segar pilihan
             setiap hari, dikemas higienis, dan siap menemani aktivitasmu.
           </p>
-
-          <ul className="mt-8 flex list-none flex-wrap items-center gap-x-7 gap-y-3 border-t border-ink/12 p-0 pt-6">
-            {pillars.map((p) => (
-              <li key={p} className="font-serif text-[1.02rem] italic text-ink">
-                {p}
-              </li>
-            ))}
-          </ul>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a
@@ -40,26 +32,27 @@ export default function Hero() {
               Pesan via WhatsApp
             </a>
             <a
-              href="#cara-pesan"
+              href="#produk"
               className="text-[0.95rem] font-semibold text-ink underline decoration-ink/25 underline-offset-4 transition-colors hover:text-crimson hover:decoration-crimson"
             >
-              Cara pesan
+              Lihat menu
             </a>
           </div>
         </div>
 
         <figure className="relative m-0 lg:pl-6">
-          <div className="aspect-[4/5] w-full overflow-hidden border border-ink/12 bg-cream-deep">
+          <div className="aspect-[3/4] w-full overflow-hidden border border-ink/12 bg-cream-deep p-5">
             <FoodImage
-              src="/images/hero-bento.jpg"
-              alt="Bento Jepang berisi ayam teriyaki, nasi, telur, dan tumis sayur"
-              width={1000}
-              height={1250}
+              src="/images/hero-bento.png"
+              alt="Bento berisi nasi, ayam katsu, sayur, dan saus"
+              width={375}
+              height={666}
+              fit="contain"
               priority
             />
           </div>
           <figcaption className="mt-3 font-serif text-[0.9rem] italic text-muted">
-            Bento ayam teriyaki
+            Bento ayam katsu
           </figcaption>
         </figure>
       </div>

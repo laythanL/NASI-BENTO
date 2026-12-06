@@ -3,19 +3,21 @@ import { pillars, site, waDefault } from '../data/site'
 
 const LINKS = [
   { label: 'Beranda', href: '#beranda' },
+  { label: 'Menu', href: '#produk' },
   { label: 'Keunggulan', href: '#keunggulan' },
   { label: 'Cara Pesan', href: '#cara-pesan' },
+  { label: 'Lokasi', href: '#lokasi' },
 ]
 
 export default function Footer() {
   return (
     <footer id="kontak" className="bg-sumi px-0 pt-18 pb-7 text-white/72">
-      <div className="shell grid grid-cols-[1.6fr_1fr_1.3fr_1.2fr] gap-10 max-lg:grid-cols-2 max-lg:gap-8.5 max-sm:grid-cols-1">
+      <div className="shell grid grid-cols-[1.6fr_1fr_1.3fr] gap-10 max-lg:grid-cols-2 max-lg:gap-8.5 max-sm:grid-cols-1">
         <div className="max-lg:col-span-2 max-sm:col-span-1">
-          <Logo size={52} />
+          <Logo size={64} />
           <p className="mt-5 mb-4.5 max-w-[30rem] text-[0.92rem] leading-[1.7]">
-            {site.name} — {site.tagline}. Menyajikan bento segar, halal, dan
-            higienis untuk menemani harimu.
+            {site.name} — {site.tagline}. Menyajikan bento segar dan higienis
+            untuk menemani harimu.
           </p>
           <ul className="flex list-none flex-wrap gap-2 p-0">
             {pillars.map((p) => (
@@ -60,32 +62,7 @@ export default function Footer() {
                 {site.whatsappLabel}
               </a>
             </li>
-            <li>
-              <a
-                href={`mailto:${site.email}`}
-                className="transition-colors hover:text-crimson-soft"
-              >
-                {site.email}
-              </a>
-            </li>
             <li>{site.address}</li>
-          </ul>
-        </div>
-
-        <div>
-          <ul className="flex list-none flex-row flex-wrap gap-2 p-0">
-            {site.socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-block border border-white/16 px-3.5 py-1.5 text-[0.82rem] font-semibold transition-colors hover:border-crimson hover:bg-crimson hover:text-white"
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
           </ul>
         </div>
       </div>

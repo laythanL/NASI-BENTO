@@ -1,9 +1,9 @@
 import { useState } from 'react'
 
 // Logo memakai file gambar kalau tersedia.
-// Taruh file logomu di folder `public/` dengan nama `logo.png` (atau `logo.svg`).
-// Kalau belum ada, otomatis memakai wordmark teks + cipratan sebagai fallback.
-const CANDIDATES = ['/logo.png', '/logo.svg']
+// Utamakan `public/images/logo-mark.png` (versi ter-crop), lalu `logo.png`/`logo.svg`.
+// Kalau tak ada, otomatis memakai wordmark teks sebagai fallback.
+const CANDIDATES = ['/images/logo-mark.png', '/images/logo.png', '/images/logo.svg']
 
 function Wordmark({ size = 48, className = '' }) {
   return (

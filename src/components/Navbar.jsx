@@ -4,14 +4,16 @@ import { pillars, site, waDefault } from '../data/site';
 
 const NAV = [
   { label: 'Beranda', href: '#beranda' },
+  { label: 'Menu', href: '#produk' },
   { label: 'Keunggulan', href: '#keunggulan' },
   { label: 'Cara Pesan', href: '#cara-pesan' },
-  { label: 'Kontak', href: '#kontak' },
+  { label: 'Lokasi', href: '#lokasi' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('#beranda');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -21,9 +23,26 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    const sections = NAV.map((n) => document.querySelector(n.href)).filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
@@ -37,7 +56,10 @@ export default function Navbar() {
     >
       <div className="shell flex h-[74px] items-center justify-between gap-5">
         <a href="#beranda" className="inline-flex items-center gap-3" aria-label={site.name}>
-          <Logo size={42} />
+          <Logo size={48} />
+          <span className="font-serif text-[1.25rem] font-bold tracking-[0.01em] text-crimson">
+            {site.name}
+          </span>
         </a>
 
         <nav className="flex items-center gap-7 max-lg:hidden" aria-label="Navigasi utama">
@@ -45,7 +67,8 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="relative py-2 text-[0.92rem] font-semibold text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-crimson after:transition-transform after:duration-200 hover:text-crimson hover:after:scale-x-100"
+              aria-current={active === item.href ? 'true' : undefined}
+              className={`relative py-2 text-[0.92rem] font-semibold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-crimson after:transition-transform after:duration-200 hover:text-crimson hover:after:scale-x-100 ${active === item.href ? 'text-crimson after:scale-x-100' : 'text-ink after:scale-x-0'}`}
             >
               {item.label}
             </a>

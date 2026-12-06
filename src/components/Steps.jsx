@@ -6,9 +6,9 @@ export default function Steps() {
     <section id="cara-pesan" className="section-y bg-cream">
       <div className="shell">
         <div className="max-w-[44rem]">
-          <h2>Pesan bento hanya dalam 4 langkah</h2>
+          <h2>Cara pesan dalam 4 langkah</h2>
           <p className="mt-5 text-[1.02rem] leading-[1.7] text-muted">
-            Mudah, cepat, dan tanpa minimum order untuk area tertentu.
+            Mudah dan cepat, cukup lewat WhatsApp.
           </p>
         </div>
 

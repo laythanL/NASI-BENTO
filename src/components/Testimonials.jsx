@@ -3,7 +3,7 @@ import { testimonials } from '../data/menu'
 function Stars({ count }) {
   return (
     <span
-      className="mb-5 inline-flex gap-1 text-gold"
+      className="inline-flex gap-1 text-gold"
       aria-label={`${count} dari 5 bintang`}
     >
       {Array.from({ length: 5 }).map((_, i) => (
@@ -11,7 +11,7 @@ function Stars({ count }) {
           key={i}
           viewBox="0 0 24 24"
           aria-hidden="true"
-          className="h-4 w-4"
+          className="h-3.5 w-3.5"
           fill={i < count ? 'currentColor' : 'none'}
           stroke="currentColor"
           strokeWidth="1.5"
@@ -24,45 +24,44 @@ function Stars({ count }) {
 }
 
 export default function Testimonials() {
-  const [lead, ...rest] = testimonials
-
   return (
     <section
       id="testimoni"
-      className="section-y border-y border-white/10 bg-ink text-cream"
+      className="border-t border-white/10 bg-ink py-20 text-cream md:py-24"
     >
-      <div className="shell">
-        <div className="max-w-[44rem]">
-          <h2>Dipercaya ribuan pelanggan</h2>
-          <p className="mt-5 text-[1.02rem] leading-[1.7] text-cream/65">
-            Cerita mereka yang sudah mencoba bento kami.
+      <div className="shell grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+        <div className="lg:border-r lg:border-white/12 lg:pr-16">
+          <p className="text-[0.72rem] font-semibold tracking-[0.2em] text-cream/50 uppercase">
+            Testimoni
+          </p>
+          <h2 className="mt-5 text-[clamp(1.8rem,3.2vw,2.4rem)]">
+            Kata pelanggan kami
+          </h2>
+          <p className="mt-5 max-w-[34ch] text-[0.98rem] leading-[1.7] text-cream/65">
+            Cerita dari yang sudah mencoba bento kami.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.35fr_0.65fr] lg:gap-20">
-          <figure className="m-0">
-            <Stars count={lead.rating} />
-            <blockquote className="m-0 font-serif text-[clamp(1.5rem,2.7vw,2.1rem)] leading-[1.35] text-cream">
-              &ldquo;{lead.quote}&rdquo;
+        {testimonials.map((t) => (
+          <figure key={t.name} className="relative m-0 pt-10">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-2 -left-2 font-serif text-[7rem] leading-none text-crimson/70 select-none"
+            >
+              &ldquo;
+            </span>
+            <blockquote className="relative m-0 font-serif text-[clamp(1.4rem,2.6vw,2rem)] leading-[1.35] text-cream">
+              {t.quote}
             </blockquote>
-            <figcaption className="mt-6 text-[0.95rem] text-cream/60">
-              {lead.name}, {lead.role}
+            <figcaption className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/12 pt-5">
+              <span className="text-[0.85rem] font-semibold tracking-[0.1em] text-cream uppercase">
+                {t.name}
+              </span>
+              <span className="text-[0.9rem] text-cream/65">{t.role}</span>
+              <Stars count={t.rating} />
             </figcaption>
           </figure>
-
-          <div className="flex flex-col divide-y divide-white/12 border-t border-white/12">
-            {rest.map((t) => (
-              <figure key={t.name} className="m-0 py-6">
-                <blockquote className="m-0 text-[0.98rem] leading-[1.65] text-cream/85">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-3 text-[0.85rem] text-cream/55">
-                  {t.name}, {t.role}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   )
