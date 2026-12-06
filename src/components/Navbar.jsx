@@ -111,7 +111,7 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`fixed top-[74px] right-0 z-60 h-[calc(100vh-74px)] w-[min(340px,88vw)] overflow-y-auto border-l border-ink/12 bg-paper p-7 shadow-[-30px_0_60px_-40px_rgba(27,24,19,0.6)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+        className={`fixed top-[74px] right-0 z-60 h-[calc(100dvh-74px)] w-[min(340px,88vw)] overflow-y-auto border-l border-ink/12 bg-paper p-7 shadow-[-30px_0_60px_-40px_rgba(27,24,19,0.6)] transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
           open ? 'translate-x-0' : 'translate-x-[105%]'
         }`}
       >

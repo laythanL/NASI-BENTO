@@ -50,8 +50,7 @@
 
   body {
     @apply bg-cream font-sans text-ink antialiased;
-    overflow-x: hidden;
-    /* ponytail: body is the drawer's containing block, so hidden already clips it; html too because iOS lets the canvas grow wider than the body */
+    /* ponytail: no overflow on body — it would become the drawer's containing block and break position:fixed; html clips the overflow-x instead */
     overflow-x: clip;
   }
 
