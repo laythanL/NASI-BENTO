@@ -14,7 +14,7 @@ export default function Steps() {
 
         <ol className="mt-14 grid list-none grid-cols-1 gap-px border border-ink/12 bg-ink/12 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.title} className="bg-cream px-7 pt-8 pb-7">
+            <li key={s.title} className="bg-cream px-6 pt-8 pb-7 sm:px-7">
               <span className="font-serif text-[2.4rem] leading-none text-crimson/25">
                 0{i + 1}
               </span>

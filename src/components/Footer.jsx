@@ -11,8 +11,8 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer id="kontak" className="bg-sumi px-0 pt-18 pb-7 text-white/72">
-      <div className="shell grid grid-cols-[1.6fr_1fr_1.3fr] gap-10 max-lg:grid-cols-2 max-lg:gap-8.5 max-sm:grid-cols-1">
+    <footer id="kontak" className="bg-sumi px-0 pt-18 pb-[calc(1.75rem+env(safe-area-inset-bottom))] text-white/72">
+      <div className="shell grid grid-cols-[1.6fr_1fr_1.3fr] gap-10 max-lg:grid-cols-2 max-lg:gap-8 max-sm:grid-cols-1">
         <div className="max-lg:col-span-2 max-sm:col-span-1">
           <Logo size={64} />
           <p className="mt-5 mb-4.5 max-w-[30rem] text-[0.92rem] leading-[1.7]">

@@ -46,7 +46,7 @@ export default function Testimonials() {
           <figure key={t.name} className="relative m-0 pt-10">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -top-2 -left-2 font-serif text-[7rem] leading-none text-crimson/70 select-none"
+              className="pointer-events-none absolute top-0 left-0 font-serif text-[4.5rem] leading-none text-crimson/70 select-none sm:-top-2 sm:-left-2 sm:text-[7rem]"
             >
               &ldquo;
             </span>

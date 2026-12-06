@@ -7,7 +7,7 @@ export default function WhatsAppFab() {
       target="_blank"
       rel="noreferrer"
       aria-label={`Hubungi ${site.name} lewat WhatsApp`}
-      className="fixed right-6 bottom-6 z-80 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-5 py-3.5 text-[0.92rem] font-bold text-[#06331a] shadow-[0_18px_32px_-14px_rgba(37,211,102,0.75)] transition duration-200 hover:-translate-y-0.5 hover:scale-102 hover:shadow-[0_24px_40px_-14px_rgba(37,211,102,0.85)] max-sm:right-4 max-sm:bottom-4 max-sm:p-3.5"
+      className="fixed right-6 bottom-6 z-80 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-5 py-3.5 text-[0.92rem] font-bold text-[#06331a] shadow-[0_18px_32px_-14px_rgba(37,211,102,0.75)] transition duration-200 hover:-translate-y-0.5 hover:scale-102 hover:shadow-[0_24px_40px_-14px_rgba(37,211,102,0.85)] max-sm:right-4 max-sm:bottom-[calc(1rem+env(safe-area-inset-bottom))] max-sm:p-3.5"
     >
       <span
         aria-hidden="true"

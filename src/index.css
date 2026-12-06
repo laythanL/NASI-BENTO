@@ -45,11 +45,14 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 74px;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-cream font-sans text-ink antialiased;
     overflow-x: hidden;
+    /* ponytail: body is the drawer's containing block, so hidden already clips it; html too because iOS lets the canvas grow wider than the body */
+    overflow-x: clip;
   }
 
   h1,
@@ -91,7 +94,7 @@
 ---------------------------------------------------------------------------- */
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[1200px] px-6;
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6;
   }
 
   .section-y {
@@ -107,7 +110,7 @@
   }
 
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-[3px] border-[1.5px] border-transparent px-7 py-3.5 text-[0.95rem] font-bold whitespace-nowrap transition-[transform,background-color,color,border-color,box-shadow] duration-200;
+    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-[3px] border-[1.5px] border-transparent px-5 py-3.5 text-[0.95rem] font-bold whitespace-nowrap transition-[transform,background-color,color,border-color,box-shadow] duration-200 sm:px-7;
   }
 
   .btn svg {
